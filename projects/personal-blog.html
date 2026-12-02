@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Personal Blog — Louis Fourneau</title>
+    <title>Personal Blog · Louis Fourneau</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -774,7 +774,7 @@
     <section class="hero">
 
         <div>
-            <div class="eyebrow">01 — Web & Infrastructure</div>
+            <div class="eyebrow">01 · Web & Infrastructure</div>
 
             <h1>
                 Personal<br>
@@ -782,10 +782,10 @@
             </h1>
 
             <p class="hero-description">
-                A WordPress publishing stack built entirely from scratch:
-                three custom Docker images, TLS termination, secret-based
-                credentials and healthchecked startup — no pre-built
-                service images involved.
+                A WordPress site running on three Docker images I wrote myself,
+                with no pre-built service images. Nginx handles TLS, credentials
+                are Docker secrets, and each service waits for its dependencies
+                to pass a healthcheck before it starts.
             </p>
         </div>
 
@@ -823,30 +823,27 @@
         <div>
             <div class="section-number">01 / The idea</div>
             <h2>
-                More than<br>
-                a website.
+                Behind<br>
+                the page.
             </h2>
         </div>
 
         <div class="intro-copy">
 
             <p>
-                A publishing website is only the visible layer.
-                Behind every page, several services need to communicate,
-                process requests and store information — and none of the
-                usual shortcuts, like pulling a ready-made image, were
-                allowed here.
+                Each page of the blog goes through three services: one takes
+                the request, one runs the PHP, one stores the data. The project
+                rules banned the usual shortcut of pulling ready-made images.
             </p>
 
             <br>
 
             <p>
-                Every image is built by hand from a bare <strong>Debian</strong>
-                base, one service per container, each restarting on its own
-                if it fails. Credentials never touch an image layer or an
-                environment variable — they're mounted at runtime through
-                <strong>Docker secrets</strong>, and each service only starts
-                once its dependencies report healthy.
+                Each image starts from a bare <strong>Debian</strong> base, with one
+                service per container and a restart policy if it crashes.
+                Credentials stay out of image layers and environment variables:
+                they are mounted at runtime as <strong>Docker secrets</strong>.
+                A service only starts once the services it depends on report healthy.
             </p>
 
         </div>
@@ -863,17 +860,16 @@
             <div>
                 <div class="section-number">02 / Architecture</div>
                 <h2>
-                    Under<br>
-                    the hood.
+                    How it's<br>
+                    wired.
                 </h2>
             </div>
 
             <div>
                 <p>
-                    Three services form the core of the application.
-                    Nginx is the only one reachable from outside the
-                    network, terminating TLS before handing PHP requests
-                    to PHP-FPM; MariaDB stays sealed off, reachable only
+                    The application runs on three services. Only Nginx is
+                    reachable from outside: it terminates TLS and hands PHP
+                    requests to PHP-FPM. MariaDB only accepts connections
                     from the other two containers.
                 </p>
             </div>
@@ -907,10 +903,9 @@
                 <div class="service-port">:443</div>
 
                 <p>
-                    The public entry point of the application.
-                    Nginx terminates TLS with a self-signed certificate,
-                    serves static resources directly and forwards PHP
-                    requests to PHP-FPM over FastCGI.
+                    The only public entry point. It terminates TLS with a
+                    self-signed certificate, serves static files itself and
+                    forwards PHP requests to PHP-FPM over FastCGI.
                 </p>
 
                 <div class="service-tag">
@@ -929,9 +924,8 @@
                 <div class="service-port">:9000</div>
 
                 <p>
-                    The PHP execution layer behind WordPress.
-                    It processes the application's PHP code independently
-                    from the web server.
+                    Runs the WordPress PHP code in its own container,
+                    separate from the web server.
                 </p>
 
                 <div class="service-tag">
@@ -950,9 +944,7 @@
                 <div class="service-port">:3306</div>
 
                 <p>
-                    The database layer of the application.
-                    WordPress communicates with MariaDB to read and
-                    persist its data.
+                    Stores the WordPress posts, users and settings.
                 </p>
 
                 <div class="service-tag">
@@ -1002,9 +994,8 @@
                     </div>
 
                     <p>
-                        Application files shared between Nginx and
-                        WordPress. This volume contains the PHP files
-                        and WordPress installation.
+                        The WordPress installation and its PHP files, shared
+                        by the Nginx and WordPress containers.
                     </p>
 
                     <div class="volume-path">
@@ -1027,9 +1018,8 @@
                     </div>
 
                     <p>
-                        Persistent storage attached to MariaDB.
-                        Database files are kept outside the container
-                        lifecycle.
+                        The MariaDB database files, kept outside the container
+                        so they survive a rebuild.
                     </p>
 
                     <div class="volume-path">
@@ -1055,16 +1045,15 @@
                 <div class="section-number">03 / The services</div>
 
                 <h2>
-                    One task.<br>
-                    One service.
+                    One service<br>
+                    per task.
                 </h2>
             </div>
 
             <div>
                 <p>
-                    The architecture follows a simple principle:
-                    separate responsibilities so that each component
-                    can focus on one part of the application.
+                    Each container does one job, so a service can be rebuilt
+                    or restarted without touching the others.
                 </p>
             </div>
 
@@ -1080,10 +1069,8 @@
                 <h3>NGINX</h3>
 
                 <p>
-                    Handles incoming HTTPS traffic on port 443.
-                    Static resources can be served directly while
-                    PHP requests are passed to PHP-FPM through the
-                    Docker network.
+                    Accepts HTTPS on port 443. It serves static files directly
+                    and passes PHP requests to PHP-FPM over the Docker network.
                 </p>
 
             </article>
@@ -1096,9 +1083,8 @@
                 <h3>PHP-FPM</h3>
 
                 <p>
-                    Provides the PHP runtime required by WordPress.
-                    It listens on port 9000 inside the container
-                    network and processes PHP scripts.
+                    The PHP runtime WordPress needs. It listens on port 9000,
+                    inside the container network only.
                 </p>
 
             </article>
@@ -1111,9 +1097,8 @@
                 <h3>WORDPRESS</h3>
 
                 <p>
-                    Provides the publishing layer of the application.
-                    WordPress runs on PHP and uses the shared application
-                    files together with the database.
+                    The CMS itself. It runs on PHP-FPM, reads its code from the
+                    shared volume and its content from the database.
                 </p>
 
             </article>
@@ -1126,9 +1111,8 @@
                 <h3>MARIADB</h3>
 
                 <p>
-                    Stores the application's structured data.
-                    WordPress connects to MariaDB through the internal
-                    Docker network on port 3306.
+                    Holds the site's data. WordPress connects to it on port 3306
+                    over the internal Docker network.
                 </p>
 
             </article>
@@ -1141,10 +1125,9 @@
                 <h3>RESILIENCE</h3>
 
                 <p>
-                    Every credential is mounted at runtime as a Docker
-                    secret rather than baked into an image or an
-                    environment variable. Each service exposes a
-                    healthcheck, and startup order is gated on
+                    Credentials are mounted at runtime as Docker secrets, never
+                    baked into an image or an environment variable. Each service
+                    has a healthcheck, and startup order waits on
                     <code>service_healthy</code> instead of a fixed delay.
                 </p>
 
@@ -1171,8 +1154,7 @@
             </div>
 
             <p>
-                A simplified view of what happens when a visitor
-                requests a WordPress page.
+                What happens, simplified, when someone opens a page of the blog.
             </p>
 
         </div>
@@ -1215,8 +1197,8 @@
                 <h3>PHP-FPM</h3>
 
                 <p>
-                    PHP-FPM executes the PHP code
-                    required by WordPress.
+                    PHP-FPM runs the WordPress
+                    PHP code.
                 </p>
 
             </article>
@@ -1229,8 +1211,8 @@
                 <h3>MariaDB</h3>
 
                 <p>
-                    WordPress retrieves or updates
-                    data in the database.
+                    WordPress reads or writes
+                    its data in MariaDB.
                 </p>
 
             </article>
@@ -1269,7 +1251,7 @@
     <div class="footer-inner">
 
         <div class="footer-left">
-            Personal Blog — Completed
+            Personal Blog · Completed
         </div>
 
         <div class="footer-links">

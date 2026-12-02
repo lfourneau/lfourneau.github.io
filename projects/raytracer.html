@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>miniRT — Louis Fourneau</title>
+    <title>miniRT · Louis Fourneau</title>
 
-    <link rel="stylesheet" href="../style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +16,50 @@
     >
 
     <style>
+
+        /* Base rules these pages used to get from ../style.css */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        :root {
+            --line: #d9dbd2;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #6c7069;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            transition: color .2s ease;
+        }
+
+        nav a:hover {
+            color: #173f32;
+        }
+
+        @media (max-width: 760px) {
+            nav {
+                gap: 15px;
+            }
+        }
+
+
 
         /* =====================================================
            miniRT — VISUAL IDENTITY
@@ -889,7 +932,7 @@
         <section class="rt-hero">
 
             <div class="rt-kicker">
-                02 — COMPUTER GRAPHICS
+                02 · COMPUTER GRAPHICS
             </div>
 
             <div class="rt-hero-text">
@@ -903,9 +946,9 @@
                 </h1>
 
                 <p class="rt-intro">
-                    A 3D rendering engine built from scratch in C,
-                    exploring geometry, vectors, intersections,
-                    transformations and light simulation.
+                    A 3D renderer written from scratch in C. It sends a ray
+                    through each pixel, finds the closest object the ray hits,
+                    then works out how much light reaches that point.
                 </p>
 
             </div>
@@ -928,7 +971,7 @@
 	     <section class="rt-section">
     <div class="rt-section-header">
         <span class="rt-section-number">01</span>
-        <h2 class="rt-section-title">Raytracing Overview</h2>
+        <h2 class="rt-section-title">Raytracing overview</h2>
     </div>
 
     <div class="ray-diagram-container" style="border: 1px solid var(--line); margin-top: 24px;">
@@ -1041,7 +1084,7 @@
                 </span>
 
                 <h2 class="rt-section-title">
-                    The Math Behind the Image
+                    The math behind the image
                 </h2>
 
             </div>
@@ -1061,9 +1104,8 @@
                     </h3>
 
                     <p>
-                        Rays, camera orientation and surface
-                        normals all rely on vector operations
-                        in three-dimensional space.
+                        Rays, the camera's orientation and surface
+                        normals are all vectors in 3D space.
                     </p>
 
                     <span class="equation">
@@ -1084,8 +1126,8 @@
                     </h3>
 
                     <p>
-                        Each ray must be tested against the
-                        geometric objects present in the scene.
+                        Each ray is tested against every object
+                        in the scene to find the closest hit.
                     </p>
 
                     <span class="equation">
@@ -1106,8 +1148,8 @@
                     </h3>
 
                     <p>
-                        Objects and the camera can be translated
-                        and rotated through three-dimensional space.
+                        Objects and the camera can be moved
+                        and rotated in the scene.
                     </p>
 
                     <span class="equation">
@@ -1128,9 +1170,9 @@
                     </h3>
 
                     <p>
-                        Surface orientation provides the geometric
-                        information needed to calculate how light
-                        interacts with an object.
+                        The normal at the hit point tells which way
+                        the surface faces, and so how much light
+                        it receives.
                     </p>
 
                     <span class="equation">
@@ -1270,7 +1312,7 @@
                 </span>
 
                 <h2 class="rt-section-title">
-                    The Result
+                    Renders
                 </h2>
 
             </div>
@@ -1287,7 +1329,7 @@
 
                     <img
                         src="../images/raytracer-01.png"
-                        alt="miniRT render"
+                        alt="Scene rendered with miniRT"
                     >
                 -->
 
@@ -1295,7 +1337,7 @@
                 <div class="render large">
                     <img
                         src="../images/br.png"
-                        alt="miniRT render"
+                        alt="Scene rendered with miniRT"
                     >
                 </div>
 
@@ -1303,7 +1345,7 @@
                 <div class="render">
                     <img
                         src="../images/water.png"
-                        alt="miniRT render"
+                        alt="Scene rendered with miniRT"
                     >
                 </div>
 
@@ -1311,13 +1353,11 @@
                 <div class="render">
                     <img
                         src="../images/tung.png"
-                        alt="miniRT render"
+                        alt="Scene rendered with miniRT"
                     >
                 </div>
 
                 </div>
-
-            </div>
 
         </section>
 
@@ -1335,7 +1375,7 @@
                 </span>
 
                 <h2 class="rt-section-title">
-                    Built With
+                    Built with
                 </h2>
 
             </div>

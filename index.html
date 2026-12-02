@@ -2,513 +2,417 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta
         name="description"
-        content="Louis Fourneau — Technical portfolio"
+        content="Louis Fourneau's portfolio: a Unix shell, a raytracer, an HTTP server and a containerized WordPress stack, plus articles on AI and public policy."
     >
 
-    <title>Louis Fourneau — I develop things.</title>
+    <title>Louis Fourneau · Technical portfolio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap"
         rel="stylesheet"
     >
 
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
 
-    <!-- NAVIGATION -->
+    <!-- HEADER -->
 
     <header class="site-header">
+        <div class="container">
 
-        <a href="#top" class="brand">
-            LOUIS FOURNEAU
-        </a>
+            <a href="#top" class="brand">Louis Fourneau</a>
 
-        <nav>
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#writing">Writing</a>
-            <a href="#contact">Contact</a>
-        </nav>
+            <nav class="site-nav">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#writing">Writing</a>
+                <a href="#contact" class="btn">↪ Contact</a>
+            </nav>
 
+        </div>
     </header>
 
 
-    <main id="top">
+    <main>
 
         <!-- HERO -->
 
         <section class="hero">
+            <div class="container">
 
-            <p class="eyebrow">
-                TECHNICAL PORTFOLIO · PARIS
-            </p>
+                <p class="eyebrow">[Technical portfolio · Paris]</p>
 
-            <h1>
-                Understanding <em>systems.</em>
-            </h1>
+                <div class="hero-grid">
 
-            <p class="hero-copy">
-	    	Exploring software architecture, infrastructure,
-		and data to analyze how complex systems
-		operate and scale.
-            </p>
+                    <h1>Understanding systems by building them.</h1>
 
-            <a href="#work" class="text-link">
-                Explore selected work
-                <span>↘</span>
-            </a>
+                    <p class="hero-copy">
+                        I write software close to the machine: a shell, a raytracer,
+                        an HTTP server, a stack of Docker containers. I also analyse
+                        data with Python, SQL and Power BI.
+                    </p>
 
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#work" class="btn btn--light">↪ See the work</a>
+                    <a
+                        href="https://github.com/lfourneau?tab=repositories"
+                        target="_blank"
+                        rel="noopener"
+                        class="cmd"
+                    >
+                        <span>$</span> gh repo list lfourneau
+                    </a>
+                </div>
+
+                <p class="hero-proof">42 Paris · C, C++, Python, SQL</p>
+
+            </div>
         </section>
 
 
-        <!-- PROJECTS -->
+        <!-- WORK -->
 
-        <section class="section" id="work">
+        <section class="section work-section" id="work">
+            <div class="container">
 
-            <div class="section-heading">
+                <div class="section-heading">
+                    <p class="eyebrow">[01] Selected work</p>
+                    <p class="eyebrow">5 entries</p>
+                </div>
 
-                <p class="eyebrow">
-                    01 — SELECTED WORK
+                <p class="section-lead">
+                    A raytracer, a Unix shell, an HTTP server and a containerized
+                    web stack, all written from scratch.
                 </p>
 
-                <p class="section-note">
-                    A selection of technical projects
-                </p>
+                <div class="project-grid">
 
-            </div>
-	    <div class="writing-intro-grid">
-                <p class="writing-intro-lead">
-		     A collection of custom engines, unix shells,
-		     and web infrastructure—built from scratch to 
-		     explore the low-level logic beneath the surface.
-                </p>
-            </div>
+                    <!-- 01 · WEBSERV -->
+                    <a href="projects/webserv.html" class="project-card">
 
-            <div class="project-grid">
+                        <div class="http-visual" aria-hidden="true">
+                            <div class="req">
+                                GET /index.html HTTP/1.1<br>
+                                Host: localhost:6767
+                            </div>
+                            <hr>
+                            <div class="res">
+                                HTTP/1.1 <b>200 OK</b><br>
+                                Content-Type: text/html<br>
+                                Content-Length: 1024
+                            </div>
+                        </div>
 
+                        <div class="project-meta">
+                            <span>01</span>
+                            <span>Networking</span>
+                        </div>
 
-                <!-- PROJECT 01 -->
-
-                <a
-                    href="projects/personal-blog.html"
-                    class="project-card project-card-large"
-                >
-
-		    <img
-		        src="images/personal-blog.png"
-		        alt="Personal Blog"
-		        class="project-image"
-		    >
-                    <div class="project-meta">
-
-                        <span class="project-number">
-                            01
-                        </span>
-
-                        <span class="project-type">
-                            WEB · INFRASTRUCTURE
-                        </span>
-
-                    </div>
-
-                    <h2>
-                        Personal Blog
-                    </h2>
-
-                    <p>
-                        A containerized WordPress application built
-                        with Docker, Nginx, PHP-FPM and MariaDB.
-                    </p>
-
-                    <div class="tags">
-                        <span>Docker</span>
-                        <span>Nginx</span>
-                        <span>PHP-FPM</span>
-                        <span>MariaDB</span>
-                    </div>
-
-                </a>
-
-
-                <!-- PROJECT 02 -->
-
-                <a
-                    href="projects/raytracer.html"
-                    class="project-card"
-                >
-		    <img
-		        src="images/raytracer.png"
-		        alt="miniRT raytracer"
-		        class="project-image"
-		    >
-
-                    <div class="project-meta">
-
-                        <span class="project-number">
-                            02
-                        </span>
-
-                        <span class="project-type">
-                            COMPUTER GRAPHICS
-                        </span>
-
-                    </div>
-
-                    <h2>
-                        miniRT
-                    </h2>
-
-                    <p>
-                        A raytracing engine written from scratch in C,
-                        built around geometry, vectors and light simulation.
-                    </p>
-
-                    <div class="tags">
-                        <span>C</span>
-                        <span>Raytracing</span>
-                        <span>Linear algebra</span>
-                    </div>
-
-                </a>
-
-
-                <!-- PROJECT 03 -->
-
-                <a
-                    href="projects/minishell.html"
-                    class="project-card"
-                >
-		    <img
-		        src="images/minishell.png"
-		        alt="Minishell"
-		        class="project-image"
-		    >
-                    <div class="project-meta">
-
-                        <span class="project-number">
-                            03
-                        </span>
-
-                        <span class="project-type">
-                            SYSTEM PROGRAMMING
-                        </span>
-
-                    </div>
-
-                    <h2>
-                        Minishell
-                    </h2>
-
-                    <p>
-                        A Unix shell implementation exploring processes,
-                        parsing, pipes, signals and file descriptors.
-                    </p>
-
-                    <div class="tags">
-                        <span>C</span>
-                        <span>Unix</span>
-                        <span>Processes</span>
-                    </div>
-
-                </a>
-
-
-                <!-- OTHER PROJECTS -->
-
-                <a
-                    href="https://github.com/lfourneau?tab=repositories"
-                    target="_blank"
-                    rel="noopener"
-                    class="project-card project-card-other"
-                >
-
-                    <div class="other-project-content">
-
-                        <span class="project-number">
-                            04
-                        </span>
-
-                        <p class="eyebrow">
-                            THE REST OF IT
-                        </p>
-
-                        <h2>
-                            Other projects
-                            <span>↗</span>
-                        </h2>
+                        <h3>Webserv</h3>
 
                         <p>
-                            More experiments, coursework and things
-                            built along the way.
+                            An HTTP/1.1 server in C++98. A single poll() loop serves
+                            static files, takes uploads and runs Python and PHP scripts.
                         </p>
 
-                    </div>
+                        <div class="tags">
+                            <span class="tag">C++98</span>
+                            <span class="tag">HTTP/1.1</span>
+                            <span class="tag">poll()</span>
+                            <span class="tag">CGI</span>
+                        </div>
 
-                </a>
+                    </a>
+
+                    <!-- 02 · PERSONAL BLOG -->
+
+                    <a href="projects/personal-blog.html" class="project-card project-card-large">
+
+                        <img
+                            src="images/personal-blog.png"
+                            alt="Home page of the personal blog"
+                            class="project-image"
+                        >
+
+                        <div class="project-meta">
+                            <span>02</span>
+                            <span>Web · Infrastructure</span>
+                        </div>
+
+                        <h3>Personal Blog</h3>
+
+                        <p>
+                            A WordPress site split into three Docker containers:
+                            Nginx in front, PHP-FPM for the application and MariaDB
+                            for the data.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Docker</span>
+                            <span class="tag">Nginx</span>
+                            <span class="tag">PHP-FPM</span>
+                            <span class="tag">MariaDB</span>
+                        </div>
+
+                    </a>
+
+
+                    <!-- 03 · MINIRT -->
+
+                    <a href="projects/raytracer.html" class="project-card">
+
+                        <img
+                            src="images/raytracer.png"
+                            alt="Scene rendered by the miniRT raytracer"
+                            class="project-image"
+                        >
+
+                        <div class="project-meta">
+                            <span>03</span>
+                            <span>Computer graphics</span>
+                        </div>
+
+                        <h3>miniRT</h3>
+
+                        <p>
+                            A raytracer written in C with its own vector maths,
+                            ray intersections and lighting.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">C</span>
+                            <span class="tag">Raytracing</span>
+                            <span class="tag">Linear algebra</span>
+                        </div>
+
+                    </a>
+
+
+                    <!-- 04 · MINISHELL -->
+
+                    <a href="projects/minishell.html" class="project-card">
+
+                        <img
+                            src="images/minishell.png"
+                            alt="Minishell running in a terminal"
+                            class="project-image"
+                        >
+
+                        <div class="project-meta">
+                            <span>04</span>
+                            <span>System programming</span>
+                        </div>
+
+                        <h3>Minishell</h3>
+
+                        <p>
+                            A small bash in C: it parses the command line, then
+                            runs it with pipes, redirections and signal handling.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">C</span>
+                            <span class="tag">Unix</span>
+                            <span class="tag">Processes</span>
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- 05 · OTHER PROJECTS -->
+
+                    <a
+                        href="https://github.com/lfourneau?tab=repositories"
+                        target="_blank"
+                        rel="noopener"
+                        class="project-card project-card-large project-card-other"
+                    >
+
+                        <div class="project-meta">
+                            <span>05</span>
+                            <span>GitHub</span>
+                        </div>
+
+                        <div>
+                            <h3>
+                                Other projects
+                                <span class="arrow">↗</span>
+                            </h3>
+                            <p>Coursework and smaller experiments, all on GitHub.</p>
+                        </div>
+
+                    </a>
+
+                </div>
 
             </div>
-
         </section>
 
-	<!-- ABOUT -->
 
-        <section class="section about-section" id="about">
+        <!-- ABOUT -->
 
-            <div class="section-heading">
+        <section class="section" id="about">
+            <div class="container">
 
-                <p class="eyebrow">
-                    02 — ABOUT
-                </p>
+                <div class="section-heading">
+                    <p class="eyebrow">[02] About</p>
+                </div>
+
+                <div class="about-grid">
+
+                    <p class="about-lead">
+                        I'm interested in the distance between how a system is
+                        designed and how it behaves once real people use it.
+                    </p>
+
+                    <div>
+                        <p class="about-body">
+                            Building things from the low level up is how I learn
+                            where infrastructure, data pipelines and plain C code
+                            meet.
+                        </p>
+                        <p class="about-body">
+                            My background covers C programming, Linux and Docker
+                            environments, and data analysis with Python, SQL and
+                            Power BI.
+                        </p>
+                    </div>
+
+                </div>
 
             </div>
-
-            <div class="about-content">
-                <p class="about-lead">
-		    Technology is most effective when it bridges
-		    complex system architecture and real-world execution.
-		</p>
-
-                <p class="about-body">
-		    I build to analyze software from the ground up—evaluating
-		    how infrastructure, data pipelines, and low-level
-		    logic solve systemic problems. My background covers C programming,
-		    Linux/Docker environments, and data analysis 
-		    using Python, SQL, and Power BI.
-                </p>
-                </p>
-
-            </div>
-
         </section>
 
 
         <!-- TECHNOLOGIES -->
 
         <section class="section tech-section" id="technologies">
+            <div class="container">
 
-            <div class="section-heading">
+                <div class="section-heading">
+                    <p class="eyebrow">[03] Technologies</p>
+                    <p class="eyebrow">What I use</p>
+                </div>
 
-                <p class="eyebrow">
-                    03 — TECHNOLOGIES
-                </p>
+                <div class="tech-list">
 
-                <p class="section-note">
-                    Tools I use to build things
-                </p>
+                    <div class="tech-row">
+                        <span class="tech-index">01</span>
+                        <span class="tech-category">Languages</span>
+                        <span class="tech-items">C · C++98 · Python · SQL · Bash</span>
+                    </div>
+
+                    <div class="tech-row">
+                        <span class="tech-index">02</span>
+                        <span class="tech-category">Web &amp; infrastructure</span>
+                        <span class="tech-items">HTML/CSS · Docker · Nginx · Linux · Git</span>
+                    </div>
+
+                    <div class="tech-row">
+                        <span class="tech-index">03</span>
+                        <span class="tech-category">Data</span>
+                        <span class="tech-items">Power BI · Power Query</span>
+                    </div>
+
+                </div>
 
             </div>
+        </section>
 
 
-            <div class="tech-list">
+        <!-- WRITING -->
 
+        <section class="section writing-section" id="writing">
+            <div class="container">
 
-                <div class="tech-row">
-
-                    <span class="tech-index">
-                        01
-                    </span>
-
-                    <span class="tech-category">
-                        LANGUAGES
-                    </span>
-
-                    <span class="tech-items">
-                        C · C++ · Python · SQL · Bash
-                    </span>
-
+                <div class="section-heading">
+                    <p class="eyebrow">[04] Research &amp; writing</p>
+                    <p class="eyebrow">Articles for 42AI</p>
                 </div>
 
+                <p class="section-lead">
+                    Code also has to deal with law, ethics and the organisations
+                    that run it. I write about that side, mostly AI in surveillance
+                    and healthcare.
+                </p>
 
-                <div class="tech-row">
+                <div class="writing-list">
 
-                    <span class="tech-index">
-                        02
-                    </span>
+                    <a
+                        href="https://42ai.medium.com/algorithmic-video-surveillance-during-the-paris-olympic-games-696c70055678"
+                        target="_blank"
+                        rel="noopener"
+                        class="writing-item"
+                    >
+                        <div class="writing-meta">
+                            <span>01</span>
+                            <span>Medium ↗</span>
+                        </div>
+                        <div>
+                            <h3>Algorithmic Video Surveillance during the Paris Olympic Games</h3>
+                            <p>
+                                How algorithmic video surveillance was used during
+                                the Paris Olympic Games.
+                            </p>
+                        </div>
+                    </a>
 
-                    <span class="tech-category">
-                        WEB & INFRASTRUCTURE
-                    </span>
-
-                    <span class="tech-items">
-                        HTML/CSS · Docker · Nginx · Linux · Git
-                    </span>
+                    <a
+                        href="https://42ai.medium.com/ai-and-healthcare-an-introduction-37b0bc72ba21"
+                        target="_blank"
+                        rel="noopener"
+                        class="writing-item"
+                    >
+                        <div class="writing-meta">
+                            <span>02</span>
+                            <span>Medium ↗</span>
+                        </div>
+                        <div>
+                            <h3>AI and Healthcare: An Introduction</h3>
+                            <p>
+                                What artificial intelligence is used for in healthcare
+                                today, and the questions it raises.
+                            </p>
+                        </div>
+                    </a>
 
                 </div>
-
-
-                <div class="tech-row">
-
-                    <span class="tech-index">
-                        03
-                    </span>
-
-                    <span class="tech-category">
-                        DATA
-                    </span>
-
-                    <span class="tech-items">
-                        Power BI · Power Query
-                    </span>
-
-                </div>
-
 
             </div>
-
         </section>
 
     </main>
 
-	<!-- WRITING -->
-	
-	<section class="section" id="writing">
-	
-	    <div class="section-heading">
-	
-	        <p class="eyebrow">
-	            04 — RESEARCH & WRITING
-	        </p>
-	
-	        <p class="section-note">
-	            Articles and personal research
-	        </p>
-	    </div>
-	
-	    <div class="writing-intro-grid">
-	    	<p class="writing-intro-lead">
-            		    Technology does not exist in a vacuum. Beyond 
-	    	        architecture and code, digital solutions must
-	    	        navigate regulatory, ethical, and organizational 
-	    	        constraints to deliver real-world impact.
-            	</p>	
-	    </div>
-	    <div class="writing-list">
-	
-	        <!-- ARTICLE 01 -->
-	
-	        <a
-	            href="https://42ai.medium.com/algorithmic-video-surveillance-during-the-paris-olympic-games-696c70055678"
-	            target="_blank"
-	            rel="noopener"
-	            class="writing-item"
-	        >
-	
-	            <div class="writing-meta">
-	
-	                <span class="writing-number">
-	                    01
-	                </span>
-	
-	                <span class="writing-source">
-	                    MEDIUM ↗
-	                </span>
-	
-	            </div>
-	
-	            <h2>
-			Algorithmic Video Surveillance during the Paris Olympic Games
-	            </h2>
-	
-	            <p>
-	                An analysis of algorithmic video surveillance
-	                and its use during the Paris Olympic Games.
-	            </p>
-	
-	        </a>
-	
-	
-	        <!-- ARTICLE 02 -->
-	
-	        <a
-	            href="https://42ai.medium.com/ai-and-healthcare-an-introduction-37b0bc72ba21"
-	            target="_blank"
-	            rel="noopener"
-	            class="writing-item"
-	        >
-	
-	            <div class="writing-meta">
-	
-	                <span class="writing-number">
-	                    02
-	                </span>
-	
-	                <span class="writing-source">
-	                    MEDIUM ↗
-	                </span>
-	
-	            </div>
-	
-	            <h2>
-			AI and Healthcare: An Introduction
-	            </h2>
-	
-	            <p>
-	                An introduction to the applications and
-	                implications of artificial intelligence in healthcare.
-	            </p>
-	
-	        </a>
-	
-	
-	    </div>
-	
-	</section>  
 
     <!-- FOOTER -->
 
     <footer class="site-footer" id="contact">
+        <div class="container">
 
-        <div>
+            <p class="eyebrow">[05] Get in touch</p>
 
-            <p class="eyebrow">
-                05 — GET IN TOUCH
-            </p>
+            <h2>Let's build something.</h2>
 
-            <h2>
-                Let's build something.
-            </h2>
+            <div class="footer-links">
+                <a href="mailto:lfourneau12345@gmail.com" class="btn btn--accent">↪ Email</a>
+                <a href="https://github.com/lfourneau" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/louis-fourneau-a57b661a7/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn ↗</a>
+            </div>
 
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="mailto:lfourneau12345@gmail.com">
-                Email ↗
-            </a>
-
-            <a
-                href="https://github.com/lfourneau"
-                target="_blank"
-                rel="noopener"
-            >
-                GitHub ↗
-            </a>
-
-            <a href="https://www.linkedin.com/in/louis-fourneau-a57b661a7/">
-                LinkedIn ↗
-            </a>
+            <p class="copyright">© 2026 Louis Fourneau · Static HTML on GitHub Pages</p>
 
         </div>
-
-
-        <p class="copyright">
-            © 2026 Louis Fourneau
-        </p>
-
     </footer>
 
 </body>

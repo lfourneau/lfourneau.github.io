@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Minishell — Louis Fourneau</title>
+    <title>Minishell · Louis Fourneau</title>
 
-    <link rel="stylesheet" href="../style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +16,46 @@
     >
 
     <style>
+
+        /* Base rules these pages used to get from ../style.css */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #6c7069;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            transition: color .2s ease;
+        }
+
+        nav a:hover {
+            color: #173f32;
+        }
+
+        @media (max-width: 760px) {
+            nav {
+                gap: 15px;
+            }
+        }
+
+
 
         /* =====================================================
            MINISHELL — TERMINAL VISUAL IDENTITY
@@ -494,7 +533,7 @@
         <section class="terminal-hero">
 
             <div class="terminal-kicker">
-                03 — SYSTEM PROGRAMMING
+                03 · SYSTEM PROGRAMMING
             </div>
 
             <div class="terminal-prompt">
@@ -506,9 +545,10 @@
             </h1>
 
             <p class="terminal-intro">
-                A simplified Unix shell written from scratch in C,
-                exploring command parsing, processes, pipes,
-                signals and file descriptors.
+                A small Unix shell written from scratch in C and modelled
+                on bash. It parses the command line, forks a process for
+                each command, connects pipes and redirections, and handles
+                Ctrl-C, Ctrl-D and Ctrl-\ the way bash does.
             </p>
 
         </section>
@@ -540,8 +580,8 @@
                         <h2>INPUT</h2>
 
                         <p>
-                            User command
-                            and shell input.
+                            The line typed at the
+                            prompt, read with readline.
                         </p>
 
                     </div>
