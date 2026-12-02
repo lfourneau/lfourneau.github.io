@@ -26,6 +26,7 @@
     --accent: #085aff;
     --accent-dark: #0049d6;
     --on-accent: #ffffff;
+    --highlight: #edf872;
 
     --h1: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
     --h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
@@ -336,16 +337,19 @@ p {
    WORK (dark section, mosaic of cards)
    ========================================================= */
 
-.work-section {
+.work-section,
+.dark-section {
     background: var(--ink);
     color: var(--on-ink);
 }
 
-.work-section .eyebrow {
+.work-section .eyebrow,
+.dark-section .eyebrow {
     color: var(--on-ink-muted);
 }
 
-.work-section .section-heading {
+.work-section .section-heading,
+.dark-section .section-heading {
     border-color: var(--on-ink-line);
 }
 
@@ -547,7 +551,8 @@ p {
    WRITING
    ========================================================= */
 
-.writing-section {
+.writing-section,
+.alt-section {
     background: var(--bg-alt);
 }
 
@@ -586,7 +591,7 @@ p {
     color: var(--muted);
 }
 
-.writing-item:hover h3 {
+a.writing-item:hover h3 {
     color: var(--accent);
 }
 
@@ -693,5 +698,318 @@ p {
 
     .footer-links .btn {
         flex: 1 1 100%;
+    }
+}
+
+/* =========================================================
+   ABOUT PAGE, HACKATHONS, ARTICLE PAGES
+   ========================================================= */
+
+.project-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.card-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: var(--track-mono);
+    color: var(--on-ink-muted);
+}
+
+.tag--accent {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.hackathon-visual {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    background: #1a1918;
+    font: 400 12px/1.6 var(--font-mono);
+    color: var(--on-ink-muted);
+}
+
+.hackathon-visual b {
+    font-weight: 500;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.about-more {
+    margin-top: 28px;
+}
+
+.cv-item ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 68ch;
+    color: var(--muted);
+}
+
+.cv-item li {
+    position: relative;
+    padding: 6px 0 6px 20px;
+}
+
+.cv-item li::before {
+    content: "↪";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.cv-role {
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: var(--track-mono);
+    color: var(--muted);
+}
+
+.tech-items small {
+    display: block;
+    margin-top: 6px;
+    max-width: 62ch;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+}
+
+.prose {
+    max-width: 68ch;
+}
+
+.prose p {
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.prose p + p {
+    margin-top: 18px;
+}
+
+.prose strong {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.article-head {
+    padding: var(--section-y) 0 48px;
+}
+
+.article-head .eyebrow {
+    margin-bottom: 24px;
+}
+
+.article-head h1 {
+    max-width: 18ch;
+}
+
+.article-lead {
+    max-width: 52ch;
+    margin-top: 28px;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.photo-frame {
+    margin: 0 0 56px;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    background: var(--ink);
+}
+
+.photo-frame figcaption {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: var(--track-mono);
+    color: var(--muted);
+}
+
+.facts {
+    margin: 56px 0 0;
+    border-top: 1px dashed var(--line);
+}
+
+.facts div {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.facts dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: var(--track-mono);
+    color: var(--muted);
+}
+
+.facts dd {
+    margin: 0;
+    font-weight: 500;
+}
+
+.article-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 48px;
+}
+
+@media (max-width: 860px) {
+
+    .project-grid--3 {
+        grid-template-columns: 1fr;
+    }
+
+    .facts div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .article-actions .btn {
+        flex: 1 1 100%;
+    }
+}
+
+.work-section + .dark-section {
+    border-top: 1px dashed var(--on-ink-line);
+}
+
+
+/* =========================================================
+   ABOUT PAGE: cream hero
+   ========================================================= */
+
+.hero .btn--ghost {
+    color: #ffffff;
+}
+
+.about-hero {
+    padding: var(--section-y) 0;
+}
+
+.about-hero h1 {
+    max-width: 20ch;
+}
+
+.about-hero .eyebrow {
+    margin-bottom: 28px;
+}
+
+.mark {
+    padding: 0 0.06em;
+    background: linear-gradient(
+        transparent 58%,
+        var(--highlight) 58%,
+        var(--highlight) 90%,
+        transparent 90%
+    );
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.about-hero-copy {
+    max-width: 50ch;
+    margin-top: 28px;
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.about-hero .hero-actions {
+    margin-top: 40px;
+}
+
+.cmd--light {
+    background: var(--bg-alt);
+    color: var(--text);
+}
+
+.proof-strip {
+    padding: 14px 0;
+    background: var(--bg-alt);
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: var(--track-mono);
+    color: var(--muted);
+}
+
+.light-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.light-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 24px;
+    background: var(--bg-alt);
+    border: 1px dashed var(--line);
+}
+
+.light-card .card-index {
+    color: var(--accent);
+}
+
+.light-card h3 {
+    font-size: 26px;
+    letter-spacing: var(--track-h2);
+}
+
+.light-card p {
+    color: var(--muted);
+}
+
+@media (max-width: 860px) {
+
+    .light-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .about-hero .hero-actions .btn,
+    .about-hero .hero-actions .cmd {
+        width: 100%;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+
+    .mark {
+        background: linear-gradient(
+            transparent 58%,
+            rgba(237, 248, 114, 0.4) 58%,
+            rgba(237, 248, 114, 0.4) 90%,
+            transparent 90%
+        );
     }
 }

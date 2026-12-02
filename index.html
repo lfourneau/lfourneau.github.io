@@ -6,7 +6,7 @@
 
     <meta
         name="description"
-        content="Louis Fourneau's portfolio: a Unix shell, a raytracer, an HTTP server and a containerized WordPress stack, plus articles on AI and public policy."
+        content="Louis Fourneau, Sciences Po and 42 Paris. Looking for a consulting role in digital transformation and AI for health, defense and the public sector. Projects, hackathons and articles."
     >
 
     <title>Louis Fourneau · Technical portfolio</title>
@@ -32,7 +32,8 @@
 
             <nav class="site-nav">
                 <a href="#work">Work</a>
-                <a href="#about">About</a>
+                <a href="#hackathons">Hackathons</a>
+                <a href="about.html">About</a>
                 <a href="#writing">Writing</a>
                 <a href="#contact" class="btn">↪ Contact</a>
             </nav>
@@ -52,29 +53,25 @@
 
                 <div class="hero-grid">
 
-                    <h1>Understanding systems by building them.</h1>
+                    <h1>Building useful and impactful solutions.</h1>
 
                     <p class="hero-copy">
-                        I write software close to the machine: a shell, a raytracer,
-                        an HTTP server, a stack of Docker containers. I also analyse
-                        data with Python, SQL and Power BI.
+                        I studied economics, sociology and public affairs at Sciences
+                        Po, then spent two years at Sanofi, where I built Power BI
+                        dashboards for the security team. Since 2025 I've been
+                        learning to code at 42 Paris. This page collects the technical
+                        side of that path: programs written from scratch, two
+                        hackathons and a few articles on AI and public policy.
                     </p>
 
                 </div>
 
                 <div class="hero-actions">
                     <a href="#work" class="btn btn--light">↪ See the work</a>
-                    <a
-                        href="https://github.com/lfourneau?tab=repositories"
-                        target="_blank"
-                        rel="noopener"
-                        class="cmd"
-                    >
-                        <span>$</span> gh repo list lfourneau
-                    </a>
+                    <a href="about.html" class="btn btn--ghost">↪ About me</a>
                 </div>
 
-                <p class="hero-proof">42 Paris · C, C++, Python, SQL</p>
+                <p class="hero-proof">Sciences Po · Sanofi · 42 Paris · C, C++, Python, SQL, Power BI</p>
 
             </div>
         </section>
@@ -122,7 +119,8 @@
 
                         <p>
                             An HTTP/1.1 server in C++98. A single poll() loop serves
-                            static files, takes uploads and runs Python and PHP scripts.
+                            static files, takes uploads and runs Python and PHP scripts,
+                            with a web interface to test each feature.
                         </p>
 
                         <div class="tags">
@@ -136,7 +134,7 @@
 
                     <!-- 02 · PERSONAL BLOG -->
 
-                    <a href="projects/personal-blog.html" class="project-card project-card-large">
+                    <a href="projects/personal-blog.html" class="project-card">
 
                         <img
                             src="images/personal-blog.png"
@@ -260,33 +258,121 @@
         </section>
 
 
+        <!-- HACKATHONS -->
+
+        <section class="section dark-section" id="hackathons">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">[02] Hackathons</p>
+                    <p class="eyebrow">2 entries</p>
+                </div>
+
+                <p class="section-lead">
+                    Two hackathons in November 2026, one on AI for health and one
+                    on starting a business.
+                </p>
+
+                <div class="project-grid">
+
+                    <!-- 01 · ECLAIRE -->
+
+                    <a href="hackathons/eclaire.html" class="project-card">
+
+                        <img
+                            src="images/adoptai-health-hackathon.webp"
+                            alt="The Eclaire team at the Adopt AI Hackathon for Health"
+                            class="project-image"
+                            loading="lazy"
+                        >
+
+                        <div class="project-meta">
+                            <span>01</span>
+                            <span>Health · AI</span>
+                        </div>
+
+                        <h3>Eclaire</h3>
+
+                        <p>
+                            Prix Soignant at the Adopt AI Hackathon for Health. Eclaire
+                            helps patients find clinical studies and explains them in
+                            plain words.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag tag--accent">Prize</span>
+                            <span class="tag">Health</span>
+                            <span class="tag">AI</span>
+                            <span class="tag">Pitch</span>
+                        </div>
+
+                    </a>
+
+                    <!-- 02 · 24H POUR CREER -->
+
+                    <a href="hackathons/24h-pour-creer.html" class="project-card">
+
+                        <div class="hackathon-visual" aria-hidden="true">
+                            <span>$ countdown --team</span>
+                            <b>24:00:00</b>
+                            <span>business plan · market study · pitch</span>
+                        </div>
+
+                        <div class="project-meta">
+                            <span>02</span>
+                            <span>Entrepreneurship</span>
+                        </div>
+
+                        <h3>24H pour créer · Bpifrance</h3>
+
+                        <p>
+                            24 hours in a team to build a business project. Ours was
+                            a platform to reduce food waste.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Bpifrance</span>
+                            <span class="tag">Business plan</span>
+                            <span class="tag">Pitch</span>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
         <!-- ABOUT -->
 
         <section class="section" id="about">
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="eyebrow">[02] About</p>
+                    <p class="eyebrow">[03] About</p>
                 </div>
 
                 <div class="about-grid">
 
                     <p class="about-lead">
-                        I'm interested in the distance between how a system is
-                        designed and how it behaves once real people use it.
+                        Sciences Po to understand the organisation, 42 Paris to
+                        understand the technology.
                     </p>
 
                     <div>
                         <p class="about-body">
-                            Building things from the low level up is how I learn
-                            where infrastructure, data pipelines and plain C code
-                            meet.
+                            I spent two years at Sanofi in the people-protection team.
+                            On my own initiative I built the Power BI dashboards that
+                            gave security its first indicators, and I trained teams on
+                            new tools. I am also a reservist in the Garde républicaine.
                         </p>
                         <p class="about-body">
-                            My background covers C programming, Linux and Docker
-                            environments, and data analysis with Python, SQL and
-                            Power BI.
+                            From January 2027 I am looking for a consulting role in
+                            digital transformation and AI, in health, defense or the
+                            public sector.
                         </p>
+                        <a href="about.html" class="btn about-more">↪ More about me</a>
                     </div>
 
                 </div>
@@ -301,7 +387,7 @@
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="eyebrow">[03] Technologies</p>
+                    <p class="eyebrow">[04] Technologies</p>
                     <p class="eyebrow">What I use</p>
                 </div>
 
@@ -337,7 +423,7 @@
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="eyebrow">[04] Research &amp; writing</p>
+                    <p class="eyebrow">[05] Research &amp; writing</p>
                     <p class="eyebrow">Articles for 42AI</p>
                 </div>
 
@@ -400,7 +486,7 @@
     <footer class="site-footer" id="contact">
         <div class="container">
 
-            <p class="eyebrow">[05] Get in touch</p>
+            <p class="eyebrow">[06] Get in touch</p>
 
             <h2>Let's build something.</h2>
 

@@ -559,7 +559,29 @@
 
 
         /* =====================================================
-           6. TRY IT + STACK
+           6. TEST INTERFACE (screenshot)
+           ===================================================== */
+
+        .ws-figure {
+            margin: 0;
+        }
+
+        .ws-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--rule);
+        }
+
+        .ws-figure figcaption {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+
+        /* =====================================================
+           7. TRY IT + STACK
            ===================================================== */
 
         .ws-two {
@@ -808,7 +830,8 @@
                         and never blocks on a slow client: one <code>poll()</code> loop
                         watches every socket and every CGI pipe. It serves static
                         files, takes uploads, deletes files on request and runs Python
-                        and PHP scripts through CGI.
+                        and PHP scripts through CGI. The site it serves doubles as a
+                        test interface, with one page per feature.
                     </p>
 
                 </div>
@@ -1152,13 +1175,44 @@ Content-Type: text/html
 
 
         <!-- =================================================
-             6. TRY IT + STACK
+             6. TEST INTERFACE
              ================================================= -->
 
         <section class="ws-section">
             <div class="ws-wrap">
 
-                <h2 class="ws-section-title"><span>6.</span> Running it</h2>
+                <h2 class="ws-section-title"><span>6.</span> Test interface</h2>
+
+                <p class="ws-section-intro">
+                    We also built a small website for the server to serve. Each page
+                    tests one feature from the browser: static files sent with the
+                    right Content-Type, query strings passed to a CGI script, form
+                    posts and file uploads, listing and deleting uploaded files,
+                    Python and PHP pages (environment, clock, calculator), and
+                    requests that trigger 200, 404, 405, 413, 500 or 504.
+                </p>
+
+                <figure class="ws-figure">
+                    <img
+                        src="../images/webserv-ui.png"
+                        alt="Home page of the webserv test interface, with one card per feature"
+                        loading="lazy"
+                    >
+                    <figcaption>Home page of the test interface, served by webserv.</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+
+        <!-- =================================================
+             7. TRY IT + STACK
+             ================================================= -->
+
+        <section class="ws-section">
+            <div class="ws-wrap">
+
+                <h2 class="ws-section-title"><span>7.</span> Running it</h2>
 
                 <div class="ws-two">
 
